@@ -52,6 +52,20 @@ def check(browser, directory):
             assert page.inner_text("#result strong") == original
             assert page.pdf().startswith(b"%PDF")
             page.click("#unpin")
+            if directory.resolve().parent.name == "water-reserve-planner":
+                page.fill("#protectedAmount", "20")
+                page.fill("#extraDelay", "1")
+                page.click("#calculateReserve")
+                report = page.locator("#reserveReport")
+                assert "65.00 L planned shortfall" in report.inner_text()
+                assert "20.00 L" in report.inner_text()
+                assert "first day not fully covered: day 4" in report.inner_text().lower()
+                page.click("#pin")
+                assert "65.00 L planned shortfall" in page.locator("#snapshot").inner_text()
+                page.fill("#protectedAmount", "121")
+                assert page.locator("#reserveReport").count() == 0
+                page.click("#calculateReserve")
+                assert "cannot exceed" in page.inner_text("#reserveMessage")
             page.click("#add")
             page.locator("fieldset button").last.click()
         assert not errors, errors

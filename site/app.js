@@ -1,3 +1,4 @@
+import { reserveDelay, litres } from "./reserve.js";
 import { stress, scenario, encode, decode } from "./plan.js";
 import { settings, columns, example, calculate } from "./engine.js";
 const find = (s) => document.querySelector(s);
@@ -43,6 +44,7 @@ function dirty() {
   print.hidden = true;
   find("#save").hidden = true;
   find("#pin").hidden = true;
+  find("#reserveControls").hidden = true;
   find("#add").disabled = entries.childElementCount >= 50;
 }
 function add(values = [], title = "") {
@@ -120,6 +122,7 @@ function show() {
     print.hidden = false;
     find("#save").hidden = false;
     find("#pin").hidden = false;
+    setupReserve();
   } catch (e) {
     error.textContent = e.message;
     error.focus();
@@ -138,7 +141,7 @@ find("#add").onclick = () => {
 function replace(data) {
   if (
     (!find("#comparison").hidden ||
-      [...document.querySelectorAll("input")].some((i) => i.value)) &&
+      [...find("form").querySelectorAll("input")].some((i) => i.value)) &&
     !confirm("Replace all entries and remove any pinned plan?")
   )
     return false;
@@ -214,5 +217,44 @@ picker.onchange = async () => {
   } catch (e) {
     error.textContent = e instanceof SyntaxError ? "Invalid JSON plan." : e.message;
     error.focus();
+  }
+};
+
+function clearReserve() {
+  find("#reserveReport")?.remove();
+  find("#reserveMessage").textContent="";
+}
+function setupReserve() {
+  find("#protectedAmount").value="0";
+  find("#extraDelay").value="1";
+  clearReserve();
+  find("#reserveControls").hidden=false;
+}
+find("#protectedAmount").oninput=clearReserve;
+find("#extraDelay").oninput=clearReserve;
+find("#calculateReserve").onclick=()=>{
+  clearReserve();
+  try {
+    const r=reserveDelay(read(find("#settings")),
+      Array.from(entries.children,row=>read(row).slice(1)),
+      find("#protectedAmount").value,find("#extraDelay").value);
+    const report=element("section");
+    report.id="reserveReport";
+    const summary=r.additionalWater
+      ? litres(r.additionalWater) + " L planned shortfall before delayed refill"
+      : litres(r.delayedBalance) + " L planned usable water left at delayed refill";
+    const scheduled= r.scheduledBalance<0
+      ? litres(-r.scheduledBalance) + " L short"
+      : litres(r.scheduledBalance) + " L remaining";
+    report.append(element("b",summary),
+      element("p","Protected amount excluded from planned use: " + litres(r.protectedAmount) + " L"),
+      element("p",litres(r.usable) + " L available for planned use · " + r.fullDays + " complete days"),
+      element("p","At original day " + r.days + ": " + scheduled + " · Delayed refill day " + r.delayedDays),
+      element("p",r.firstUncoveredDay===null ? "No planned gap under these inputs." : "First day not fully covered: day " + r.firstUncoveredDay),
+      element("small","The protected amount is not used in this calculation. This is a scenario based solely on entered quantities, not safety, water quality or actual delivery information."));
+    result.append(report);
+    find("#reserveMessage").textContent=summary;
+  } catch(e) {
+    find("#reserveMessage").textContent=e.message;
   }
 };

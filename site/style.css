@@ -233,6 +233,7 @@ input::placeholder {
 }
 @media print {
   form,
+  #reserveControls,
   #comparison > p {
     display: none;
   }
