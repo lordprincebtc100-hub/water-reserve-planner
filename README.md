@@ -1,12 +1,14 @@
 # Water Reserve Planner
 
-**Will your water last until the next refill?** Households with irregular water deliveries have to reconcile tank readings with daily use for cooking, washing and other tasks.
+## Project description
 
-## Project brief
+Check whether your stored water will last until the next refill and see how many litres you may need to make up.
 
-Intended users are households between water deliveries. Enter usable litres after setting aside any emergency reserve. Add one estimate per daily use. The plan assumes no refill during the period.
+Set aside your emergency reserve first. Enter the usable litres left, the days until delivery and your estimated daily use for each activity. The planner shows how many full days you can cover. Pin the plan and increase the wait by a day to check the effect of a delay.
 
-**V1 must deliver** — Calculate total use per activity, full days covered and the surplus or shortage at refill. Users can add, remove and edit rows, calculate, clear, load a worked example and print the result.
+## What you can do
+
+Calculate total use per activity, full days covered and the surplus or shortage at refill. Users can add, remove and edit rows, calculate, clear, load a worked example and print the result.
 
 **Outside v1** — Water quality, safe consumption advice, delivery bookings and sensor data. No account, cloud sync or third-party integration.
 
