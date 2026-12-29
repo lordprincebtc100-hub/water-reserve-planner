@@ -50,6 +50,15 @@
           <button id="pin" hidden>Pin for comparison</button>
           <button id="save" hidden>Save plan</button>
           <button id="print" hidden>Print or save PDF</button>
+          <section id="reserveControls" hidden>
+            <h3>Protect a reserve and test a refill delay</h3>
+            <p><small>Specify part of the entered water to exclude from planned use, and an additional refill delay. If you already excluded a reserve from the original input, enter zero here to avoid excluding it twice. This is arithmetic only, not advice about safe consumption or water quality.</small></p>
+            <label>Protected amount within entered water (L) <input id="protectedAmount" inputmode="decimal" maxlength="30" value="0" /></label>
+            <label>Additional refill delay (0–365 days) <input id="extraDelay" inputmode="numeric" maxlength="3" value="1" /></label>
+            <button type="button" id="calculateReserve">Calculate reserve scenario</button>
+            <p id="reserveMessage" role="status" aria-live="polite"></p>
+            <p><small>The optional scenario inputs are not saved in plan files. Confirm arrangements separately and do not rely on this tool to set safe consumption limits.</small></p>
+          </section>
           <div id="comparison" hidden>
             <hr />
             <h2>Pinned plan</h2>

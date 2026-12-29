@@ -16,7 +16,7 @@ A supply of 100 litres at 25 litres per day lasts exactly four days. Zero remain
 
 ## What you can do
 
-Calculate total use per activity, full days covered and the surplus or shortage at refill. Users can add, remove and edit rows, calculate, clear, load a worked example and print the result.
+Calculate total use per activity, full days covered and the surplus or shortage at refill. Optionally set a protected amount within entered water and a configurable additional delay, to compare scheduled and delayed coverage without counting the reserve as available. Users can add, remove and edit rows, calculate, clear, load a worked example and print the result.
 
 **Outside v1** — Water quality, safe consumption advice, delivery bookings and sensor data. No account, cloud sync or third-party integration.
 
@@ -86,3 +86,17 @@ Open http://127.0.0.1:8080. For GitHub Pages select GitHub Actions under Setting
 ## Release and privacy
 
 Keep an independent emergency reserve. Never use the estimate to set safe consumption limits. See the [deployment, data handling and recovery checklist](RELEASE.md).
+
+## Protected-amount and delay acceptance check
+
+Enter fictional 150 L as total considered volume, scheduled refill after four
+days, and planned use 25 L/day. In the optional scenario specify 50 L protected
+within that volume and delay one day. The plan uses only 100 L, shows exactly zero
+remaining at the original four-day date, a 25 L planned shortfall by day 5, and
+first day not fully covered is day 5. The protected 50 L is not used in this
+arithmetic. A reserve exceeding entered water is rejected. If you already
+excluded the reserve from the original usable-water input, enter zero to avoid
+double subtraction. The scenario does not infer consumption requirements,
+water quality, delivery commitments or safety; use independent guidance and actual
+arrangements. Optional controls are not saved in plan JSON; print or pin results
+to retain scenario output.
