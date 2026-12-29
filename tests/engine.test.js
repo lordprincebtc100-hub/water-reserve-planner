@@ -44,3 +44,7 @@ test("reject malformed shapes and preserve the original inputs", () => {
   calculate(options, rows);
   assert.deepEqual(example, copy);
 });
+
+test("Exact depletion", () => {
+  assert.deepEqual(calculate([100, 4], [[25]]).slice(0, 2), ["0.00 L", "Water left at refill"]);
+});
