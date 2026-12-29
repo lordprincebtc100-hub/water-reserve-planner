@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'"
+    />
+    <title>Water Reserve Planner</title>
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="app.js"></script>
+  </head>
+  <body>
+    <main>
+      <header>
+        <b>◒　Water Reserve Planner</b><span>Water　/　Personal planner</span>
+      </header>
+      <h1>Will your water last until the next refill?</h1>
+      <p>
+        Enter usable litres after setting aside any emergency reserve. Add one
+        estimate per daily use. The plan assumes no refill during the period.
+      </p>
+      <div class="layout">
+        <noscript>Enable JavaScript to calculate a plan.</noscript>
+        <form autocomplete="off" novalidate>
+          <div id="settings"></div>
+          <hr />
+          <h2>Daily uses</h2>
+          <div id="entries"></div>
+          <button id="add" type="button">＋ Add row</button>
+          <div class="actions">
+            <button class="primary">Calculate</button
+            ><button type="button" id="sample">Try example</button
+            ><button type="button" id="clear">Clear</button>
+          </div>
+          <div role="alert"></div>
+        </form>
+        <aside>
+          <h2>Your plan</h2>
+          <div id="result" aria-live="polite"></div>
+          <button id="pin" hidden>Pin for comparison</button>
+          <button id="print" hidden>Print or save PDF</button>
+          <div id="comparison" hidden>
+            <hr />
+            <h2>Pinned plan</h2>
+            <p>Edit the form and calculate again to compare.</p>
+            <div id="snapshot"></div>
+            <button id="unpin">Remove pinned plan</button>
+          </div>
+        </aside>
+      </div>
+      <details>
+        <summary>How to read the example</summary>
+        <p>
+          At 33 litres per day, four days need 132 litres. With 120 available
+          you are 12 litres short.
+        </p>
+        <p>
+          Empty tanks are valid. All-zero demand has no meaningful duration and
+          is rejected. Use measured needs and leave a safety margin.
+        </p>
+      </details>
+      <footer>
+        Calculations stay in this tab. Clear the form before leaving a shared
+        device. Keep a printed copy if needed.
+      </footer>
+    </main>
+  </body>
+</html>
