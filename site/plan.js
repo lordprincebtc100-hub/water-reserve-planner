@@ -1,0 +1,30 @@
+import { calculate } from "./engine.js";
+
+export const scenario = "Refill is delayed by one day";
+
+// Evaluate on copies so the editable forecast and pinned results stay intact.
+export function stress(settings, entries) {
+  const options = settings.slice();
+  const rows = entries.map(row => row.slice());
+  options[1] = Number(options[1]) + 1;
+  return calculate(options, rows);
+}
+
+const format = "water-reserve-planner/v1";
+export function encode(options, rows, labels) {
+  return JSON.stringify({ format, options, rows, labels }, null, 2);
+}
+
+export function decode(text) {
+  const data = JSON.parse(text);
+  if (data?.format !== format) throw Error("Choose a plan saved by this calculator.");
+  const { options, rows, labels } = data;
+  const valid = value => typeof value === "string" && value.length <= 30 && value === value.trim();
+  if (!Array.isArray(options) || !options.every(valid) ||
+      !Array.isArray(rows) || !rows.every(row => Array.isArray(row) && row.every(valid)) ||
+      !Array.isArray(labels) || labels.length !== rows.length ||
+      !labels.every(s => typeof s === "string" && s.length <= 45 && !/[\x00-\x1f]/.test(s)))
+    throw Error("Invalid plan fields.");
+  calculate(options, rows);
+  return [options, rows, labels];
+}

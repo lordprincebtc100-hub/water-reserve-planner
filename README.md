@@ -1,5 +1,9 @@
 # Water Reserve Planner
 
+[Open calculator](https://water-reserve-planner.humaneadage4096.chatgpt.site)
+
+**Scenario** · Refill is delayed by one day. The comparison keeps all other inputs fixed. Save plan downloads the current inputs and labels as unencrypted JSON. Open saved plan validates the file and recalculates results. Pinned comparisons are temporary.
+
 Check whether your stored water will last until the next refill and see how many litres you may need to make up.
 
 Set aside your emergency reserve first. Enter the usable litres left, the days until delivery and your estimated daily use for each activity. The planner shows how many full days you can cover. Pin the plan and increase the wait by a day to check the effect of a delay.
